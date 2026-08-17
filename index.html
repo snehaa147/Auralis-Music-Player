@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
+    <title>Auralis – Personal Music OS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="header">
+            <div class="logo"><i class="fas fa-circle-nodes"></i>Auralis</div>
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search songs, artists..." />
+                <i class="fas fa-microphone mic" id="micBtn"></i>
+            </div>
+            <div class="visitor" id="visitorCounter">🎧 0 sessions</div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="nav-item active" data-page="home"><i class="fas fa-house"></i> Home</div>
+            <div class="nav-item" data-page="discover"><i class="fas fa-compass"></i> Discover</div>
+            <div class="nav-item" data-page="library"><i class="fas fa-list-ul"></i> Library</div>
+            <div class="nav-item" data-page="favorites"><i class="fas fa-heart"></i> Favorites</div>
+            <div class="nav-item" data-page="playlists"><i class="fas fa-folder"></i> Playlists</div>
+            <div class="nav-item" data-page="stats"><i class="fas fa-chart-simple"></i> Stats</div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <div style="display:flex;justify-content:center;align-items:center;height:100%;color:var(--text2);">
+                <p>Loading Auralis...</p>
+            </div>
+        </main>
+
+        <!-- Now Playing -->
+        <aside id="nowPlayingPanel">
+            <div class="cover" id="npCover">
+                <img src="assets/images/placeholder.jpg" alt="cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%232a2f3f%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2240%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239aa4bf%22%3E🎵%3C/text%3E%3C/svg%3E'" />
+            </div>
+            <h3 id="npTitle">Select song</h3>
+            <p id="npArtist">—</p>
+            <div class="actions">
+                <button id="npFavorite"><i class="far fa-heart"></i></button>
+                <button id="npShuffle"><i class="fas fa-random"></i></button>
+                <button id="npRepeat"><i class="fas fa-repeat"></i></button>
+            </div>
+        </aside>
+
+        <!-- Mini Player -->
+        <footer id="miniPlayer">
+            <div class="info">
+                <img id="miniCover" src="assets/images/placeholder.jpg" alt="cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%232a2f3f%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239aa4bf%22%3E🎵%3C/text%3E%3C/svg%3E'" />
+                <div><span id="miniTitle">Auralis</span><small id="miniArtist">Ready</small></div>
+            </div>
+            <div class="controls">
+                <button id="prevBtn"><i class="fas fa-backward"></i></button>
+                <button class="play-btn" id="playBtn"><i class="fas fa-play"></i></button>
+                <button id="nextBtn"><i class="fas fa-forward"></i></button>
+            </div>
+            <div class="seek-wrap">
+                <span class="time" id="currentTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="100" value="0" />
+                <span class="time" id="totalTime">0:00</span>
+            </div>
+            <div class="right-controls">
+                <button id="volumeBtn"><i class="fas fa-volume-high"></i></button>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8" />
+                <button id="speedBtn">1x</button>
+            </div>
+        </footer>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/songs.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

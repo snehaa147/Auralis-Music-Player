@@ -1,0 +1,93 @@
+/* ===== Responsive Styles ===== */
+
+@media (max-width: 1024px) {
+    #app {
+        grid-template-columns: 160px 1fr 200px;
+    }
+    #nowPlayingPanel .cover {
+        width: 130px;
+        height: 130px;
+    }
+}
+
+@media (max-width: 768px) {
+    #app {
+        grid-template-columns: 1fr;
+        grid-template-rows: 58px 1fr 78px;
+        max-height: none;
+        border-radius: 0;
+        height: 100vh;
+    }
+
+    #sidebar { display: none; }
+    #nowPlayingPanel { display: none; }
+
+    #header .visitor { display: none; }
+    .search-wrap { max-width: 100%; }
+
+    #mainContent {
+        padding: 14px;
+        height: calc(100vh - 136px);
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 10px;
+    }
+
+    .info { min-width: 100px; }
+    .controls { gap: 12px; }
+    .right-controls { gap: 6px; }
+
+    #miniPlayer {
+        padding: 0 12px;
+        gap: 10px;
+    }
+
+    .seek-wrap { min-width: 100px; }
+}
+
+@media (max-width: 480px) {
+    #header { padding: 0 12px; gap: 10px; }
+    .logo { font-size: 1rem; }
+
+    .info img { width: 36px; height: 36px; }
+    .controls .play-btn { font-size: 1.6rem; }
+    .controls { gap: 10px; }
+    .controls button { font-size: 1rem; }
+
+    .seek-wrap { min-width: 70px; }
+    .right-controls input[type="range"] { width: 40px; }
+
+    .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        gap: 8px;
+    }
+
+    .card { padding: 8px; }
+    .card h4 { font-size: 0.8rem; }
+
+    #toastContainer .toast {
+        font-size: 0.8rem;
+        padding: 8px 18px;
+        bottom: 90px;
+    }
+}
+
+/* Landscape phones */
+@media (max-height: 600px) and (orientation: landscape) {
+    #app {
+        max-height: 100vh;
+        border-radius: 0;
+    }
+    #nowPlayingPanel .cover {
+        width: 80px;
+        height: 80px;
+    }
+    #nowPlayingPanel h3 { font-size: 0.9rem; }
+    #nowPlayingPanel p { font-size: 0.7rem; }
+    .actions button { font-size: 1rem; }
+    #sidebar { padding: 10px 6px; }
+    .nav-item { padding: 6px 12px; font-size: 0.8rem; }
+    #mainContent { padding: 10px 16px; }
+}
